@@ -115,18 +115,18 @@ const ORDER = {
   client: "ماجد الطريقي",
   item: "طلبية نارا",
   pieces: 240,
-  progress: 92,
-  delivery: "يُحدَّد قريباً",
-  updated: "7 ديسمبر 2026",
+  progress: 100,
+  delivery: "تم التسليم",
+  updated: "30 ديسمبر 2026",
   ask: null,
   stages: [
     {name:"تأكيد الطلب", status:"done", desc:"استلمنا تحويلك، وطلبك صار رسمياً في جدولنا."},
     {name:"العينة", status:"done", desc:"نجهّز قطعة أولى عشان تتأكد من كل تفصيلة قبل الكمية."},
     {name:"التصنيع", status:"done", desc:"طلبك الحين في خط الإنتاج، من القص لين الخياطة."},
     {name:"فحص الجودة", status:"done", desc:"نراجع كل قطعة بيدنا، المقاسات والتطريز والخياطة.", date:"17 نوفمبر"},
-    {name:"الشحن", status:"now", note:"استلمنا الدفعة، وتم شحن طلبك، وهو الحين في الطريق لك.", desc:"طلبك تغلّف وطلع في طريقه لك."},
-    {name:"الوصول", status:"next", desc:"وصل طلبك مدينتك، وقريب يكون عندك."},
-    {name:"تم التسليم", status:"next", desc:"وصلك طلبك، نتمنى يعجبك."}
+    {name:"الشحن", status:"done", desc:"طلبك تغلّف وطلع في طريقه لك."},
+    {name:"الوصول", status:"done", desc:"وصل طلبك مدينتك، وقريب يكون عندك."},
+    {name:"تم التسليم", status:"done", desc:"وصلك طلبك، نتمنى يعجبك."}
   ]
 };
 const CONTACT = "+966 5X XXX XXXX";
@@ -161,11 +161,11 @@ ${ORDER.demo?'<div class="demo">طلب تجريبي — للمعاينة فقط<
   <div class="fact"><small>المنتج</small><b>${esc(ORDER.item)}</b></div>
   <div class="fact"><small>عدد القطع</small><span class="n">${ORDER.pieces}</span></div>
   <div class="fact"><small>رقم الطلب</small><span class="n">${esc(ORDER.id)}</span></div>
-  <div class="fact"><small>التسليم المتوقع</small><b>${esc(ORDER.delivery)}</b></div>
+  <div class="fact"><small>${delivered?"التسليم":"التسليم المتوقع"}</small><b>${esc(ORDER.delivery)}</b></div>
 </section>
 ${ORDER.ask
  ?`<div class="ask need"><span class="m"></span><div><b>${esc(ORDER.ask.title)}</b><p>${esc(ORDER.ask.text)}</p></div></div>`
- :`<div class="ask ok"><span class="m"></span><div><b>ما نحتاج منك شي حالياً</b><p>طلبك بين أيادٍ أمينة، ونحدّث الصفحة مع كل مرحلة.</p></div></div>`}
+ :`<div class="ask ok"><span class="m"></span><div><b>${delivered?"وصلك طلبك، نتمنى يعجبك":"ما نحتاج منك شي حالياً"}</b><p>${delivered?"شكراً لثقتك في وكالة دبرة.":"طلبك بين أيادٍ أمينة، ونحدّث الصفحة مع كل مرحلة."}</p></div></div>`}
 <section>
   <span class="eyebrow">Production</span>
   <ol class="stages">
